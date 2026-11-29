@@ -7,16 +7,18 @@ import { tinaField } from '@tinacms/astro/tina-field';
 import Icon from './Icon.astro';
 import Pattern from './Pattern.astro';
 import ContactForm from './ContactForm.astro';
-import { getSite, items, pad, tel, type Home } from '../lib/data';
+import PostCard from './PostCard.astro';
+import { getPosts, getSite, items, pad, tel, type Home } from '../lib/data';
 
 interface Props { data?: Home | null }
 const { data } = Astro.props;
 if (!data) return;
 
-const { hero, situations: sit, results: res, practice: pr, team, reviews: rev, steps, contact: ct, faq, cta } = data;
+const { hero, situations: sit, results: res, practice: pr, team, reviews: rev, steps, contact: ct, faq, blog, cta } = data;
 // The phone number lives in "Contacts & footer" so it is edited in one place.
 const site = (await getSite()).data?.site;
 const phone = site?.phone ?? '';
+const latestPosts = (await getPosts()).slice(0, 3);
 const f = (obj: any, field?: string) => (obj ? tinaField(obj, field) : undefined);
 ---
 
@@ -220,6 +222,24 @@ const f = (obj: any, field?: string) => (obj ? tinaField(obj, field) : undefined
           ))}
         </div>
       </div>
+    </div>
+  </section>
+)}
+
+{blog && latestPosts.length > 0 && (
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <div class="lead">
+          <span class="eyebrow" data-tina-field={f(blog, 'eyebrow')}>{blog.eyebrow}</span>
+          <h2 class="display-m" data-tina-field={f(blog, 'heading')}>{blog.heading}</h2>
+        </div>
+        {blog.intro && <p class="body-m secondary" data-tina-field={f(blog, 'intro')}>{blog.intro}</p>}
+      </div>
+      <div class="blog__grid">
+        {latestPosts.map((p) => <PostCard post={p} heading="h3" />)}
+      </div>
+      <a class="btn btn--outline-dark home-blog__all" href="/blog/" data-tina-field={f(blog, 'buttonLabel')}>{blog.buttonLabel || 'View all articles'} <Icon name="arrow-right" /></a>
     </div>
   </section>
 )}

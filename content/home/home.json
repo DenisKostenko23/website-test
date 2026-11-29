@@ -260,6 +260,12 @@
       }
     ]
   },
+  "blog": {
+    "eyebrow": "From the blog",
+    "heading": "Know your rights before you need them",
+    "intro": "Short, plain-language guides from the firm's attorneys on arrests, investigations and what to do next.",
+    "buttonLabel": "View all articles"
+  },
   "cta": {
     "eyebrow": "Take the Next Step",
     "titleMuted": "The Government Is Already Building Its Case.",

@@ -1,0 +1,18 @@
+---
+/** Blog post preview, used on /blog/ and on the homepage. */
+import Icon from './Icon.astro';
+import { formatDate } from '../lib/data';
+
+interface Props {
+  post: { _sys: { filename: string }; title: string; date: string; description?: string | null; image?: string | null };
+  heading?: 'h2' | 'h3';
+}
+const { post, heading: H = 'h2' } = Astro.props;
+---
+<a class="post-card" href={`/blog/${post._sys.filename}/`}>
+  {post.image && <div class="post-card__img"><img src={post.image} alt="" loading="lazy" width="600" height="338" /></div>}
+  <time class="caption secondary" datetime={post.date}>{formatDate(post.date)}</time>
+  <H class="heading-m">{post.title}</H>
+  {post.description && <p class="body-s secondary">{post.description}</p>}
+  <span class="post-card__more label-s">Read article <Icon name="arrow-right" /></span>
+</a>

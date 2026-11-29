@@ -137,7 +137,12 @@ export const HomeCollection: Collection = {
       list('items', 'Questions', 'Question', [str('question', 'Question'), area('answer', 'Answer')], 'question'),
     ]),
 
-    section('cta', '11. Final call to action', [
+    section('blog', '11. Latest blog posts', [
+      ...header([area('intro', 'Text on the right')]),
+      str('buttonLabel', 'Button text', 'Leads to the blog page. The 3 newest posts appear here automatically.'),
+    ]),
+
+    section('cta', '12. Final call to action', [
       str('eyebrow', 'Small label above the heading'),
       str('titleMuted', 'Heading (grey part)'),
       str('title', 'Heading (white part)'),

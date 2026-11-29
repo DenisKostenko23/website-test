@@ -294,12 +294,12 @@
 
     /* Scroll reveals */
     .motion :is(.section-header, .grid-lines > *, .practice__row, .russ, .cols-3 > *, .cols-4 > *, .row-between,
-                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top) {
+                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card) {
       transition: opacity .8s var(--ease-out) var(--reveal-delay, 0s), transform .8s var(--ease-out) var(--reveal-delay, 0s),
                   background .2s, border-color .2s, padding .2s;
     }
     .motion :is(.section-header, .grid-lines > *, .practice__row, .russ, .cols-3 > *, .cols-4 > *, .row-between,
-                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top):not(.in) {
+                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card):not(.in) {
       opacity: 0; transform: translateY(24px);
     }
 
@@ -368,3 +368,4 @@
     .post__inner { gap: 32px; }
     .prose h2 { font-size: 24px; line-height: 32px; }
   }
+  .home-blog__all { align-self: flex-start; }
