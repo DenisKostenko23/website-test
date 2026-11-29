@@ -39,6 +39,7 @@ npm run dev
    - `PUBLIC_WEB3FORMS_KEY`: ключ з web3forms.com (на нього приходять заявки)
    - `SITE_URL`: адреса сайту, наприклад `https://lebedinkofman.com`
    - `NODE_VERSION`: `22`
+   - `ALLOW_INDEXING`: `true` додавайте тільки на бойовому сайті клієнта. Без цієї змінної сайт закритий від Google (тестовий режим).
 4. Tina Cloud → Site URLs: додайте адресу Cloudflare.
 5. Домен: Workers & Pages → проєкт → Settings → Domains & Routes → Add → Custom domain.
 
@@ -48,6 +49,12 @@ Cloudflare сам ставить змінну `WORKERS_CI`. За нею `astro.c
 
 - Є `PUBLIC_WEB3FORMS_KEY`: заявки йдуть у Web3Forms і приходять листом на пошту, привʼязану до ключа.
 - Ключа немає: форма працює через Netlify Forms (якщо сайт на Netlify).
+
+## Індексація в Google
+
+За замовчуванням кожен сайт закритий від пошуковиків: у сторінках є `<meta name="robots" content="noindex, nofollow">`, а всі файли (сторінки, фото, `/admin`) віддаються із заголовком `X-Robots-Tag: noindex, nofollow`. Так тестові адреси (`*.workers.dev`) не потрапляють у Google.
+
+Запуск на домені клієнта: додайте `ALLOW_INDEXING` = `true` і `SITE_URL` у Build variables, перезберіть сайт і додайте домен у Google Search Console.
 
 ## Нотатки
 
