@@ -1,7 +1,7 @@
 [build]
-  # Static build without Tina Cloud. After connecting Tina Cloud (step 5 in SETUP.md)
-  # change this to "npm run build" so editors can log in online.
-  command = "npm run build:local"
+  # Builds with Tina Cloud so editors can log in at /admin.
+  # Needs PUBLIC_TINA_CLIENT_ID and TINA_TOKEN in Netlify → Keys and secrets.
+  command = "npm run build"
   publish = "dist"
 
 [build.environment]
