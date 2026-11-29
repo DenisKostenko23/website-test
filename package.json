@@ -14,10 +14,12 @@
     "postinstall": "node scripts/fix-tina-paths.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^13.7.0",
     "@astrojs/netlify": "^7.0.13",
     "@astrojs/node": "^10.1.4",
     "@tinacms/astro": "^0.8.0",
-    "astro": "^6.4.4"
+    "astro": "^6.4.4",
+    "wrangler": "^4.169.1"
   },
   "devDependencies": {
     "@tinacms/cli": "^4.0.4",

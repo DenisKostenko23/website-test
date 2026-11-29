@@ -327,3 +327,7 @@
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes fade-down { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
   @keyframes settle { from { transform: translateX(-50%) scale(1.06); } to { transform: translateX(-50%) scale(1); } }
+
+  /* Form send states */
+  .form-error { color: #b42318; }
+  .form button[aria-busy="true"] { opacity: .6; cursor: progress; }

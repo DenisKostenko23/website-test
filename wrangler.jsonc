@@ -1,0 +1,9 @@
+// Cloudflare Workers settings. The Astro adapter fills in the entry point
+// and the static assets folder during the build.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lebedin-kofman-site",
+  "compatibility_date": "2026-04-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}

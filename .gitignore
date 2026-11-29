@@ -9,3 +9,4 @@ public/admin/
 !.env.example
 .DS_Store
 *.log
+.wrangler/
