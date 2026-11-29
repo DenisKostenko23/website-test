@@ -228,7 +228,9 @@
     "intro": "Tell us the immediate issue and the best way to reach you. For an arrest, police contact, or an approaching court date, call the firm directly.",
     "phoneNote": "Free consultation. Do not wait for a form response when a deadline is near.",
     "submitLabel": "Request My Free Consultation",
-    "disclaimer": "Submitting this form does not create an attorney client relationship. Do not send highly sensitive documents or detailed confidential information through this form."
+    "disclaimer": "Submitting this form does not create an attorney client relationship. Do not send highly sensitive documents or detailed confidential information through this form.",
+    "successTitle": "Thank you. Your request was sent.",
+    "successText": "An attorney will contact you shortly. If you were arrested, contacted by police, or have a court date soon, call the firm now."
   },
   "faq": {
     "eyebrow": "Common Questions",

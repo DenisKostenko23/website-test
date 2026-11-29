@@ -130,6 +130,8 @@ export const HomeCollection: Collection = {
       str('phoneNote', 'Note under the phone number'),
       str('submitLabel', 'Form button text'),
       area('disclaimer', 'Note under the form button'),
+      str('successTitle', 'Message after sending: title'),
+      area('successText', 'Message after sending: text'),
     ]),
 
     section('faq', '10. Common questions', [

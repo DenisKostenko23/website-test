@@ -199,7 +199,14 @@ const f = (obj: any, field?: string) => (obj ? tinaField(obj, field) : undefined
             <p class="body-s secondary" data-tina-field={f(ct, 'phoneNote')}>{ct.phoneNote}</p>
           </div>
         </div>
-        <ContactForm submitLabel={ct.submitLabel} disclaimer={ct.disclaimer} fields={{ submit: f(ct, 'submitLabel'), disclaimer: f(ct, 'disclaimer') }} />
+        <ContactForm
+          submitLabel={ct.submitLabel}
+          disclaimer={ct.disclaimer}
+          successTitle={ct.successTitle}
+          successText={ct.successText}
+          phone={phone}
+          fields={{ submit: f(ct, 'submitLabel'), disclaimer: f(ct, 'disclaimer'), successTitle: f(ct, 'successTitle'), successText: f(ct, 'successText') }}
+        />
       </div>
     </div>
   </section>

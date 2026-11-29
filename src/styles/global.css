@@ -369,3 +369,14 @@
     .prose h2 { font-size: 24px; line-height: 32px; }
   }
   .home-blog__all { align-self: flex-start; }
+
+  /* Form: message after sending */
+  .form.is-sent > :not(.form-success) { display: none; }
+  .form-success { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 360px; justify-content: center; outline: none; }
+  .form-success[hidden] { display: none; }
+  .form-success__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface-inverse); color: var(--text-inverse); margin-bottom: 8px; }
+  .form-success__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .form-success__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .form.is-sent .form-success { animation: rise .6s var(--ease-out, ease) both; }
+  }
