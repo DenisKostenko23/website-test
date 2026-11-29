@@ -5,5 +5,7 @@
   "name": "lebedin-kofman-site",
   "compatibility_date": "2026-04-15",
   "compatibility_flags": ["nodejs_compat"],
+  // Keep the free *.workers.dev address switched on after every deploy.
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
