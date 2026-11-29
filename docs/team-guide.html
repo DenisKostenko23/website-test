@@ -1,0 +1,351 @@
+<title>Сайт Lebedin Kofman: інструкція</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: sticky table of contents on the left, one reading column on the right; stacks on phones. */
+  :root {
+    --bg: #ffffff; --surface: #f4f5f6; --ink: #0d0f12; --ink-2: #4a5059; --ink-3: #7a818b;
+    --line: #e3e5e8; --accent: #1f3a5f; --accent-soft: #e8eef6; --ok: #1d6b45; --ok-soft: #e6f3ec; --warn: #8a5a00; --warn-soft: #fbf1dc;
+    --f-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e1013; --surface: #171a1f; --ink: #eef0f2; --ink-2: #b3b9c2; --ink-3: #8a919b;
+    --line: #2a2e35; --accent: #9dbbe3; --accent-soft: #1b2635; --ok: #7fd0a5; --ok-soft: #15281f; --warn: #e8bd6a; --warn-soft: #2a2213; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0e1013; --surface: #171a1f; --ink: #eef0f2; --ink-2: #b3b9c2; --ink-3: #8a919b;
+    --line: #2a2e35; --accent: #9dbbe3; --accent-soft: #1b2635; --ok: #7fd0a5; --ok-soft: #15281f; --warn: #e8bd6a; --warn-soft: #2a2213; color-scheme: dark }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--f-text); -webkit-font-smoothing: antialiased;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding-block: 56px 96px; }
+
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); align-self: start; font-size: 14px; }
+  .toc p { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; font-weight: 600; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; counter-reset: t; }
+  .toc a { display: flex; gap: 10px; padding: 6px 0; color: var(--ink-2); text-decoration: none; }
+  .toc a::before { counter-increment: t; content: counter(t); font: 500 12px/22px var(--f-mono); color: var(--ink-3); min-width: 14px; }
+  .toc a:hover { color: var(--ink); }
+
+  main { min-width: 0; max-width: 720px; }
+  header.top { padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 16px; text-wrap: balance; }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 60ch; }
+  section { padding-top: 56px; scroll-margin-top: 24px; }
+  h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 8px; text-wrap: balance; display: flex; gap: 14px; align-items: baseline; }
+  h2 .n { font: 500 14px/1 var(--f-mono); color: var(--ink-3); }
+  h3 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+  .who { font-size: 14px; color: var(--ink-3); margin: 0 0 20px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-3); }
+  strong { font-weight: 600; }
+  code { font: 500 .88em var(--f-mono); background: var(--surface); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  .ui::before { content: ""; }
+
+  /* Steps: real sequence, so numbered */
+  ol.steps { list-style: none; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid var(--line); margin: 0; }
+  ol.steps > li:last-child { border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font: 600 13px/28px var(--f-mono); text-align: center; }
+  ol.steps ul { margin: 8px 0 0; }
+
+  /* Flow diagram */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 24px 0; }
+  .flow div { background: var(--surface); padding: 16px; border-radius: 4px; position: relative; }
+  .flow b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .flow span { font-size: 13px; color: var(--ink-2); line-height: 1.45; display: block; }
+  .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 14px; z-index: 1; background: var(--bg); line-height: 1; padding: 2px 0; }
+
+  /* Code with copy */
+  .cmd { position: relative; margin: 12px 0 16px; }
+  .cmd pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 92px 14px 16px; overflow-x: auto; font: 400 14px/1.6 var(--f-mono); color: var(--ink); }
+  .cmd button { position: absolute; top: 8px; right: 8px; font: 600 12px/1 var(--f-text); padding: 8px 10px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; }
+  .cmd button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* Tables */
+  .tbl { overflow-x: auto; margin: 16px 0 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+
+  /* Notes */
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; font-size: 15px; }
+  .note.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .note p:last-child { margin: 0; }
+
+  /* Status checklist */
+  .status { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .status li { display: flex; gap: 12px; align-items: flex-start; margin: 0; }
+  .pill { flex: none; font: 600 11px/1 var(--f-text); letter-spacing: .04em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; margin-top: 3px; min-width: 84px; text-align: center; }
+  .pill.done { background: var(--ok-soft); color: var(--ok); }
+  .pill.todo { background: var(--warn-soft); color: var(--warn); }
+
+  dl.faq { margin: 0; }
+  dl.faq dt { font-weight: 600; margin-top: 20px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink-2); }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 64px; }
+    nav.toc { position: static; border: 1px solid var(--line); border-radius: 4px; padding: 16px; }
+    .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow div:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 480px) {
+    .toc ol, .flow { grid-template-columns: minmax(0, 1fr); }
+    .flow div::after { display: none; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Зміст">
+    <p>Зміст</p>
+    <ol>
+      <li><a href="#how">Як це влаштовано</a></li>
+      <li><a href="#status">Статус проєкту</a></li>
+      <li><a href="#access">Доступи</a></li>
+      <li><a href="#local">Запуск на компʼютері</a></li>
+      <li><a href="#edit">Редагування текстів</a></li>
+      <li><a href="#code">Зміни дизайну</a></li>
+      <li><a href="#launch">Новий сайт з нуля</a></li>
+      <li><a href="#forms">Форма заявок</a></li>
+      <li><a href="#rules">Правила команди</a></li>
+      <li><a href="#help">Якщо щось не працює</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="top">
+      <p class="eyebrow">Інструкція для команди</p>
+      <h1>Сайт Lebedin Kofman: запуск і редагування</h1>
+      <p class="lede">Покроково: як запустити сайт у себе, як міняти тексти й фото, як вносити зміни в дизайн і як підняти такий самий сайт для нового клієнта.</p>
+    </header>
+
+    <section id="how">
+      <h2><span class="n">01</span>Як це влаштовано</h2>
+      <p>Сайт складається з чотирьох сервісів. Кожен робить одну річ.</p>
+      <div class="flow" role="list">
+        <div role="listitem"><b>Tina CMS</b><span>Адмінка: тут міняють тексти й фото</span></div>
+        <div role="listitem"><b>GitHub</b><span>Зберігає код і тексти. Кожна зміна — коміт</span></div>
+        <div role="listitem"><b>Netlify</b><span>Бачить новий коміт і за хвилину оновлює сайт</span></div>
+        <div role="listitem"><b>Сайт</b><span>Відвідувачі бачать нову версію</span></div>
+      </div>
+      <p>Сам сайт зібраний на <strong>Astro</strong>: це інструмент, який перетворює код і тексти на готові сторінки. Окремо його не налаштовують, він працює всередині проєкту.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Що</th><th>Хто змінює</th><th>Де лежить</th></tr></thead>
+        <tbody>
+          <tr><td>Тексти, фото, телефон, меню</td><td>Будь-хто через адмінку, включно з клієнтом</td><td><code>content/</code></td></tr>
+          <tr><td>Дизайн, верстка, анімації</td><td>Розробник у коді</td><td><code>src/</code></td></tr>
+          <tr><td>Які поля бачить адмінка</td><td>Розробник</td><td><code>tina/collections/</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="status">
+      <h2><span class="n">02</span>Статус проєкту</h2>
+      <ul class="status">
+        <li><span class="pill done">Готово</span><span>Сайт онлайн на Netlify: <code>website-test-zrk2.netlify.app</code> (поки під паролем)</span></li>
+        <li><span class="pill done">Готово</span><span>Автооновлення: Push у GitHub → сайт оновлюється сам</span></li>
+        <li><span class="pill done">Готово</span><span>Адмінка Tina працює на компʼютері розробника</span></li>
+        <li><span class="pill done">Готово</span><span>Форма заявок у коді, закріплене меню, бургер на мобільному, анімації</span></li>
+        <li><span class="pill todo">Зробити</span><span>Увімкнути форми в Netlify і сповіщення на пошту (<a href="#forms">розділ 8</a>)</span></li>
+        <li><span class="pill todo">Зробити</span><span>Підключити Tina Cloud, щоб клієнт редагував онлайн (<a href="#launch">розділ 7, кроки 5–7</a>)</span></li>
+        <li><span class="pill todo">Зробити</span><span>Підключити домен клієнта і зняти пароль (<a href="#launch">розділ 7, кроки 8–9</a>)</span></li>
+      </ul>
+    </section>
+
+    <section id="access">
+      <h2><span class="n">03</span>Доступи</h2>
+      <p class="who">Видає власник проєкту. Кожному колезі — один раз.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Сервіс</th><th>Навіщо</th><th>Де запросити</th></tr></thead>
+        <tbody>
+          <tr><td>GitHub</td><td>Отримувати й відправляти зміни</td><td>Репозиторій → <span class="ui">Settings → Collaborators → Add people</span></td></tr>
+          <tr><td>Netlify</td><td>Бачити деплої, заявки з форми, налаштування</td><td><span class="ui">Team settings → Members → Invite</span></td></tr>
+          <tr><td>Tina Cloud</td><td>Редагувати сайт онлайн (команда і клієнт)</td><td><span class="ui">app.tina.io → проєкт → Collaborators → Invite</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note warn"><p>Паролі, токени й ключі не пересилаємо в чатах і не кладемо в код. Ключі живуть тільки в Netlify (<span class="ui">Environment variables</span>) або в локальному файлі <code>.env</code>, який не потрапляє в GitHub.</p></div>
+    </section>
+
+    <section id="local">
+      <h2><span class="n">04</span>Запуск сайту на своєму компʼютері</h2>
+      <p class="who">Для розробника або того, хто редагує через локальну адмінку. Робиться один раз.</p>
+      <ol class="steps">
+        <li><strong>Встановіть Node.js 22.</strong> Сайт <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> → версія LTS → звичайна установка.</li>
+        <li><strong>Встановіть GitHub Desktop</strong> з <a href="https://desktop.github.com" target="_blank" rel="noopener">desktop.github.com</a> і увійдіть своїм акаунтом GitHub.</li>
+        <li><strong>Завантажте проєкт.</strong> У GitHub Desktop: <span class="ui">File → Clone repository</span> → виберіть <code>website-test</code> → вкажіть папку, наприклад <code>Documents</code> → <span class="ui">Clone</span>.</li>
+        <li><strong>Відкрийте Термінал</strong> у папці проєкту. Найпростіше: у GitHub Desktop <span class="ui">Repository → Open in Terminal</span>.</li>
+        <li><strong>Встановіть залежності</strong> (тільки перший раз, хвилини дві):
+          <div class="cmd"><pre>npm install</pre><button type="button">Копіювати</button></div></li>
+        <li><strong>Запустіть сайт:</strong>
+          <div class="cmd"><pre>npm run dev</pre><button type="button">Копіювати</button></div>
+          <ul>
+            <li>Сайт: <code>http://localhost:4321</code></li>
+            <li>Адмінка: <code>http://localhost:4321/admin</code></li>
+          </ul></li>
+        <li><strong>Щоб зупинити</strong>, у Терміналі натисніть <code>Ctrl + C</code>. Наступного разу потрібна лише команда <code>npm run dev</code>.</li>
+      </ol>
+      <div class="note"><p>Перед початком роботи завжди натискайте <span class="ui">Fetch origin</span> → <span class="ui">Pull origin</span> у GitHub Desktop, щоб отримати свіжі зміни колег і клієнта.</p></div>
+    </section>
+
+    <section id="edit">
+      <h2><span class="n">05</span>Як редагувати тексти й фото</h2>
+
+      <h3>Варіант А. Онлайн (після підключення Tina Cloud)</h3>
+      <p class="who">Так працює клієнт. Нічого встановлювати не треба.</p>
+      <ol class="steps">
+        <li>Відкрийте <code>адреса-сайту/admin</code> і увійдіть акаунтом Tina Cloud.</li>
+        <li>Справа сайт, зліва панель полів. <strong>Клікніть будь-який текст на сайті</strong>, і зліва відкриється потрібне поле.</li>
+        <li>Змініть текст. Сайт справа оновлюється одразу, але це лише попередній перегляд.</li>
+        <li>Натисніть <span class="ui">Save</span>. Через хвилину зміни на живому сайті.</li>
+      </ol>
+
+      <h3>Варіант Б. На своєму компʼютері</h3>
+      <p class="who">Поки Tina Cloud не підключено, або коли потрібно відредагувати і змінити код разом.</p>
+      <ol class="steps">
+        <li>Запустіть сайт командою <code>npm run dev</code> (<a href="#local">розділ 4</a>) і відкрийте <code>http://localhost:4321/admin</code>.</li>
+        <li>Натисніть <span class="ui">Enter Edit Mode</span>, клікніть текст, змініть, натисніть <span class="ui">Save</span>. Зміна записується у файл на компʼютері.</li>
+        <li>У GitHub Desktop поставте галочки біля змінених файлів.</li>
+        <li>Заповніть поле <span class="ui">Summary</span>, наприклад «Новий текст у hero». Без нього кнопка Commit неактивна.</li>
+        <li>Натисніть <span class="ui">Commit to main</span>, потім <span class="ui">Push origin</span>. Через хвилину сайт оновиться.</li>
+      </ol>
+
+      <h3>Що де знаходиться в адмінці</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Розділ</th><th>Що там</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>Усі тексти головної, згруповані за секціями 1–11 у тому порядку, як на сайті. Також SEO: заголовок вкладки й опис для Google</td></tr>
+          <tr><td>Contacts &amp; footer</td><td>Телефон (оновлюється всюди одразу), пункти меню, текст кнопки в шапці, футер, адреси офісів</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Фото</h3>
+      <ul>
+        <li>Клікніть фото на сайті або знайдіть поле з фото → <span class="ui">Upload</span> → виберіть файл → <span class="ui">Save</span>.</li>
+        <li>Формат JPG, ширина від 1600 px, вага до 500 КБ. Маленькі фото на великих екранах виглядають розмито.</li>
+        <li>Не завантажуйте зайве: усе з медіатеки потрапляє в репозиторій. Непотрібний файл у GitHub Desktop прибирається через <span class="ui">правий клік → Discard changes</span>.</li>
+      </ul>
+      <div class="note"><p>Порожнє поле приховує свій блок на сайті. Щоб повернути текст, просто впишіть його знову.</p></div>
+    </section>
+
+    <section id="code">
+      <h2><span class="n">06</span>Як змінювати дизайн і верстку</h2>
+      <p class="who">Тільки для розробника.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Файл</th><th>Що в ньому</th></tr></thead>
+        <tbody>
+          <tr><td><code>src/styles/global.css</code></td><td>Кольори, шрифти, відступи, адаптив, анімації</td></tr>
+          <tr><td><code>src/components/HomeBody.astro</code></td><td>Верстка всіх секцій головної</td></tr>
+          <tr><td><code>src/components/Header.astro</code></td><td>Шапка, меню і бургер</td></tr>
+          <tr><td><code>src/components/ContactForm.astro</code></td><td>Форма заявки</td></tr>
+          <tr><td><code>src/components/Motion.astro</code></td><td>Логіка анімацій при скролі</td></tr>
+          <tr><td><code>tina/collections/*.ts</code></td><td>Поля, які бачить адмінка</td></tr>
+          <tr><td><code>netlify.toml</code></td><td>Як Netlify збирає сайт</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="steps">
+        <li>Pull свіжих змін у GitHub Desktop.</li>
+        <li>Запустіть <code>npm run dev</code>, відкрийте проєкт у редакторі коду (VS Code або інший).</li>
+        <li>Змініть файл і перевірте результат на <code>localhost:4321</code>: на десктопі, планшеті й телефоні.</li>
+        <li>Commit з описом → Push. Netlify оновить сайт сам.</li>
+      </ol>
+      <div class="note"><p>Додали нове поле в <code>tina/collections</code>? Комітьте разом із ним файл <code>tina/tina-lock.json</code>, інакше онлайн-адмінка поля не побачить.</p></div>
+    </section>
+
+    <section id="launch">
+      <h2><span class="n">07</span>Запуск нового сайту з нуля</h2>
+      <p class="who">Для нового клієнта на цій самій основі. Кроки 5–9 треба доробити і для поточного сайту.</p>
+      <ol class="steps">
+        <li><strong>Копія проєкту.</strong> На GitHub створіть новий приватний репозиторій без README. Скопіюйте папку проєкту (без <code>node_modules</code>, <code>dist</code>, <code>.git</code>), у GitHub Desktop: <span class="ui">File → Add local repository → create a repository</span> → <span class="ui">Publish repository</span>.</li>
+        <li><strong>Netlify.</strong> <span class="ui">app.netlify.com → Add new project → Import an existing project → GitHub</span> → виберіть репозиторій. Налаштування підтягнуться з <code>netlify.toml</code> → <span class="ui">Deploy</span>.</li>
+        <li><strong>Перевірка.</strong> Через 1–2 хвилини сайт доступний на адресі <code>*.netlify.app</code>. Статус видно у вкладці <span class="ui">Deploys</span>.</li>
+        <li><strong>Форма.</strong> Налаштування з <a href="#forms">розділу 8</a>.</li>
+        <li><strong>Tina Cloud.</strong> <a href="https://app.tina.io" target="_blank" rel="noopener">app.tina.io</a> → вхід через GitHub → <span class="ui">Create Project</span> → виберіть репозиторій → Site URL: адреса сайту. Скопіюйте <strong>Client ID</strong> і <strong>Read-only token</strong>.</li>
+        <li><strong>Ключі в Netlify.</strong> <span class="ui">Project configuration → Environment variables → Add a variable</span>:
+          <ul>
+            <li><code>PUBLIC_TINA_CLIENT_ID</code> = Client ID</li>
+            <li><code>TINA_TOKEN</code> = токен</li>
+          </ul></li>
+        <li><strong>Онлайн-режим.</strong> У <code>netlify.toml</code> замініть <code>npm run build:local</code> на <code>npm run build</code> → Commit → Push. Після деплою адмінка працює на <code>адреса-сайту/admin</code>. Запросіть клієнта: Tina Cloud → <span class="ui">Collaborators → Invite</span>.</li>
+        <li><strong>Домен.</strong> Netlify → <span class="ui">Domain management → Add a domain</span> → впишіть домен клієнта → Netlify покаже DNS-записи, їх додають у реєстратора домену. HTTPS вмикається сам.</li>
+        <li><strong>Пароль.</strong> Перед запуском зніміть захист паролем: <span class="ui">Project configuration → Access &amp; security</span>.</li>
+      </ol>
+      <div class="note warn"><p>Крок 7 робіть тільки після кроку 6. Без ключів збірка в Netlify впаде.</p></div>
+    </section>
+
+    <section id="forms">
+      <h2><span class="n">08</span>Форма заявок</h2>
+      <p>Форма працює через Netlify Forms. Код уже готовий: окремий сервіс не потрібен.</p>
+      <ol class="steps">
+        <li>Netlify → <span class="ui">Forms → Enable form detection</span>.</li>
+        <li><span class="ui">Deploys → Trigger deploy → Deploy project</span>. Netlify шукає форми лише під час нового деплою.</li>
+        <li>У <span class="ui">Forms</span> має зʼявитися форма <code>consultation</code>.</li>
+        <li>Відправте тестову заявку з сайту. Має відкритися сторінка «Thank you», а заявка — зʼявитися в <span class="ui">Forms</span>.</li>
+        <li>Пошта: <span class="ui">Forms → Form notifications → Add notification → Email notification</span> → адреса, куди слати заявки.</li>
+      </ol>
+      <p>Безкоштовно близько 100 заявок на місяць. Від спаму захищає приховане поле-пастка. Якщо клієнт користується CRM (HubSpot, Clio), форму можна перенаправити туди: міняється лише кілька рядків у <code>ContactForm.astro</code>.</p>
+    </section>
+
+    <section id="rules">
+      <h2><span class="n">09</span>Правила команди</h2>
+      <ul>
+        <li><strong>Почали роботу — зробіть Pull.</strong> Інакше ваші зміни конфліктуватимуть зі свіжими.</li>
+        <li><strong>Закінчили — Commit і Push одразу.</strong> Не тримайте зміни на компʼютері днями.</li>
+        <li><strong>Один файл — одна людина.</strong> Домовляйтеся, хто зараз править верстку певної секції.</li>
+        <li><strong>Зрозумілий Summary.</strong> «Новий телефон у футері», а не «fix» чи «update».</li>
+        <li><strong>Перевіряйте перед Push</strong> на <code>localhost</code>: десктоп і телефон.</li>
+        <li><strong>Не комітьте зайве</strong>: випадкові картинки, файли <code>.env</code>, папки <code>node_modules</code> і <code>dist</code>.</li>
+        <li><strong>Клієнт править лише тексти й фото.</strong> Зламати дизайн з адмінки неможливо, тому доступ йому давати безпечно.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2><span class="n">10</span>Якщо щось не працює</h2>
+      <dl class="faq">
+        <dt>Кнопка Commit неактивна</dt>
+        <dd>Порожнє поле <span class="ui">Summary</span>. Напишіть, що змінили.</dd>
+        <dt>Сайт не оновився після Push</dt>
+        <dd>Netlify → <span class="ui">Deploys</span>: верхній запис має бути вашим комітом зі статусом <span class="ui">Published</span>. Якщо там помилка, відкрийте її і перешліть лог розробнику. Якщо нового запису немає, перевірте <span class="ui">Build &amp; deploy → Continuous deployment</span>. Після деплою оновіть сторінку з очищенням кешу: <code>Cmd + Shift + R</code>.</dd>
+        <dt>Push не проходить</dt>
+        <dd>У GitHub Desktop: <span class="ui">Settings → Accounts</span>, увійдіть знову. Перевірте, що у вас є доступ до репозиторію (<a href="#access">розділ 3</a>).</dd>
+        <dt>localhost:4321 не відкривається</dt>
+        <dd>Сервер зупинився. Відкрийте Термінал у папці проєкту і запустіть <code>npm run dev</code>.</dd>
+        <dt>«Port 9000 is busy»</dt>
+        <dd>Сайт уже запущений в іншому вікні Терміналу. Закрийте його (<code>Ctrl + C</code>) або користуйтеся вже запущеним.</dd>
+        <dt>Конфлікт у GitHub Desktop</dt>
+        <dd>Двоє змінили той самий файл. Не натискайте нічого навмання: покличте розробника.</dd>
+        <dt>Зміни з адмінки не видно на живому сайті</dt>
+        <dd>Якщо редагували на <code>localhost</code>, ще потрібні Commit і Push. Онлайн-адмінка (Tina Cloud) робить це сама.</dd>
+      </dl>
+    </section>
+
+    <footer>Стек: Astro, TinaCMS, GitHub, Netlify. Репозиторій: <code>website-test</code>. Детальніша технічна версія лежить у репозиторії у файлі <code>SETUP.md</code>.</footer>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.previousElementSibling.textContent;
+      var done = function () { btn.textContent = 'Скопійовано'; setTimeout(function () { btn.textContent = 'Копіювати'; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Виділено, Cmd+C';
+      };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>

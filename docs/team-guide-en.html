@@ -1,0 +1,376 @@
+<title>Lebedin Kofman Site Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: sticky table of contents on the left, one reading column on the right; stacks on phones. */
+  :root {
+    --bg: #ffffff; --surface: #f4f5f6; --ink: #0d0f12; --ink-2: #4a5059; --ink-3: #7a818b;
+    --line: #e3e5e8; --accent: #1f3a5f; --accent-soft: #e8eef6; --ok: #1d6b45; --ok-soft: #e6f3ec; --warn: #8a5a00; --warn-soft: #fbf1dc;
+    --f-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e1013; --surface: #171a1f; --ink: #eef0f2; --ink-2: #b3b9c2; --ink-3: #8a919b;
+    --line: #2a2e35; --accent: #9dbbe3; --accent-soft: #1b2635; --ok: #7fd0a5; --ok-soft: #15281f; --warn: #e8bd6a; --warn-soft: #2a2213; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #0e1013; --surface: #171a1f; --ink: #eef0f2; --ink-2: #b3b9c2; --ink-3: #8a919b;
+    --line: #2a2e35; --accent: #9dbbe3; --accent-soft: #1b2635; --ok: #7fd0a5; --ok-soft: #15281f; --warn: #e8bd6a; --warn-soft: #2a2213; color-scheme: dark }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--f-text); -webkit-font-smoothing: antialiased;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding-block: 56px 96px; }
+
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); align-self: start; font-size: 14px; }
+  .toc p { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; font-weight: 600; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; counter-reset: t; }
+  .toc a { display: flex; gap: 10px; padding: 6px 0; color: var(--ink-2); text-decoration: none; }
+  .toc a::before { counter-increment: t; content: counter(t); font: 500 12px/22px var(--f-mono); color: var(--ink-3); min-width: 14px; }
+  .toc a:hover { color: var(--ink); }
+
+  main { min-width: 0; max-width: 720px; }
+  header.top { padding-bottom: 32px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 16px; text-wrap: balance; }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 60ch; }
+  section { padding-top: 56px; scroll-margin-top: 24px; }
+  h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 8px; text-wrap: balance; display: flex; gap: 14px; align-items: baseline; }
+  h2 .n { font: 500 14px/1 var(--f-mono); color: var(--ink-3); }
+  h3 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+  .who { font-size: 14px; color: var(--ink-3); margin: 0 0 20px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--ink-3); }
+  strong { font-weight: 600; }
+  code { font: 500 .88em var(--f-mono); background: var(--surface); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  .ui::before { content: ""; }
+
+  /* Steps: real sequence, so numbered */
+  ol.steps { list-style: none; padding: 0; counter-reset: s; display: flex; flex-direction: column; gap: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid var(--line); margin: 0; }
+  ol.steps > li:last-child { border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font: 600 13px/28px var(--f-mono); text-align: center; }
+  ol.steps ul { margin: 8px 0 0; }
+
+  /* Flow diagram */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 24px 0; }
+  .flow div { background: var(--surface); padding: 16px; border-radius: 4px; position: relative; }
+  .flow b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .flow span { font-size: 13px; color: var(--ink-2); line-height: 1.45; display: block; }
+  .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); font-size: 14px; z-index: 1; background: var(--bg); line-height: 1; padding: 2px 0; }
+
+  /* Code with copy */
+  .cmd { position: relative; margin: 12px 0 16px; }
+  .cmd pre { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 92px 14px 16px; overflow-x: auto; font: 400 14px/1.6 var(--f-mono); color: var(--ink); }
+  .cmd button { position: absolute; top: 8px; right: 8px; font: 600 12px/1 var(--f-text); padding: 8px 10px; border-radius: 3px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; }
+  .cmd button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* Tables */
+  .tbl { overflow-x: auto; margin: 16px 0 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+
+  /* Notes */
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; margin: 16px 0; border-radius: 0 4px 4px 0; font-size: 15px; }
+  .note.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .note p:last-child { margin: 0; }
+
+  /* Status checklist */
+  .status { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .status li { display: flex; gap: 12px; align-items: flex-start; margin: 0; }
+  .pill { flex: none; font: 600 11px/1 var(--f-text); letter-spacing: .04em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; margin-top: 3px; min-width: 84px; text-align: center; }
+  .pill.done { background: var(--ok-soft); color: var(--ok); }
+  .pill.todo { background: var(--warn-soft); color: var(--warn); }
+
+  dl.faq { margin: 0; }
+  dl.faq dt { font-weight: 600; margin-top: 20px; }
+  dl.faq dd { margin: 4px 0 0; color: var(--ink-2); }
+
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 64px; }
+    nav.toc { position: static; border: 1px solid var(--line); border-radius: 4px; padding: 16px; }
+    .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow div:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 480px) {
+    .toc ol, .flow { grid-template-columns: minmax(0, 1fr); }
+    .flow div::after { display: none; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#status">Project status</a></li>
+      <li><a href="#access">Access</a></li>
+      <li><a href="#local">Run it on your computer</a></li>
+      <li><a href="#edit">Editing content</a></li>
+      <li><a href="#code">Design changes</a></li>
+      <li><a href="#launch">Launching a new site</a></li>
+      <li><a href="#domain">Custom domain</a></li>
+      <li><a href="#forms">Contact form</a></li>
+      <li><a href="#rules">Team rules</a></li>
+      <li><a href="#help">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="top">
+      <p class="eyebrow">Team guide</p>
+      <h1>Lebedin Kofman website: launch and editing</h1>
+      <p class="lede">Step by step: how to run the site on your computer, how to change text and photos, how to make design changes, and how to launch the same kind of site for a new client.</p>
+    </header>
+
+    <section id="how">
+      <h2><span class="n">01</span>How it works</h2>
+      <p>The site runs on four services. Each one does one job.</p>
+      <div class="flow" role="list">
+        <div role="listitem"><b>Tina CMS</b><span>The admin panel where text and photos are edited</span></div>
+        <div role="listitem"><b>GitHub</b><span>Stores the code and content. Every change is a commit</span></div>
+        <div role="listitem"><b>Netlify</b><span>Sees the new commit and updates the site in about a minute</span></div>
+        <div role="listitem"><b>Website</b><span>Visitors see the new version</span></div>
+      </div>
+      <p>The site itself is built with <strong>Astro</strong>, the tool that turns code and content into finished pages. It needs no separate setup; it runs inside the project.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>What</th><th>Who changes it</th><th>Where it lives</th></tr></thead>
+        <tbody>
+          <tr><td>Text, photos, phone, menu</td><td>Anyone through the admin, including the client</td><td><code>content/</code></td></tr>
+          <tr><td>Design, layout, animation</td><td>A developer, in code</td><td><code>src/</code></td></tr>
+          <tr><td>Fields shown in the admin</td><td>A developer</td><td><code>tina/collections/</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="status">
+      <h2><span class="n">02</span>Project status</h2>
+      <ul class="status">
+        <li><span class="pill done">Done</span><span>Site is live on Netlify at <code>website-test-zrk2.netlify.app</code> (password protected for now)</span></li>
+        <li><span class="pill done">Done</span><span>Auto-deploy: a push to GitHub updates the site on its own</span></li>
+        <li><span class="pill done">Done</span><span>Tina admin works on the developer's computer</span></li>
+        <li><span class="pill done">Done</span><span>Contact form in code, sticky header, mobile menu, animations</span></li>
+        <li><span class="pill todo">To do</span><span>Turn on forms in Netlify and email notifications (<a href="#forms">section 9</a>)</span></li>
+        <li><span class="pill todo">To do</span><span>Connect Tina Cloud so the client can edit online (<a href="#launch">section 7, steps 5–7</a>)</span></li>
+        <li><span class="pill todo">To do</span><span>Connect the client's domain and remove the password (<a href="#domain">section 8</a>)</span></li>
+      </ul>
+    </section>
+
+    <section id="access">
+      <h2><span class="n">03</span>Access</h2>
+      <p class="who">Granted by the project owner, once per teammate.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Service</th><th>Why</th><th>Where to invite</th></tr></thead>
+        <tbody>
+          <tr><td>GitHub</td><td>Pull and push changes</td><td>Repository → <span class="ui">Settings → Collaborators → Add people</span></td></tr>
+          <tr><td>Netlify</td><td>See deploys, form submissions, settings</td><td><span class="ui">Team settings → Members → Invite</span></td></tr>
+          <tr><td>Tina Cloud</td><td>Edit the site online (team and client)</td><td><span class="ui">app.tina.io → project → Collaborators → Invite</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="note warn"><p>Never send passwords, tokens or keys in chat, and never put them in code. Keys live only in Netlify (<span class="ui">Environment variables</span>) or in a local <code>.env</code> file, which never goes to GitHub.</p></div>
+    </section>
+
+    <section id="local">
+      <h2><span class="n">04</span>Run the site on your computer</h2>
+      <p class="who">For developers, or anyone editing through the local admin. One-time setup.</p>
+      <ol class="steps">
+        <li><strong>Install Node.js 22.</strong> Go to <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, download the LTS version and install it.</li>
+        <li><strong>Install GitHub Desktop</strong> from <a href="https://desktop.github.com" target="_blank" rel="noopener">desktop.github.com</a> and sign in with your GitHub account.</li>
+        <li><strong>Get the project.</strong> In GitHub Desktop: <span class="ui">File → Clone repository</span> → pick <code>website-test</code> → choose a folder such as <code>Documents</code> → <span class="ui">Clone</span>.</li>
+        <li><strong>Open Terminal</strong> in the project folder. Easiest way: in GitHub Desktop, <span class="ui">Repository → Open in Terminal</span>.</li>
+        <li><strong>Install dependencies</strong> (first time only, about two minutes):
+          <div class="cmd"><pre>npm install</pre><button type="button">Copy</button></div></li>
+        <li><strong>Start the site:</strong>
+          <div class="cmd"><pre>npm run dev</pre><button type="button">Copy</button></div>
+          <ul>
+            <li>Site: <code>http://localhost:4321</code></li>
+            <li>Admin: <code>http://localhost:4321/admin</code></li>
+          </ul></li>
+        <li><strong>To stop it</strong>, press <code>Ctrl + C</code> in Terminal. Next time you only need <code>npm run dev</code>.</li>
+      </ol>
+      <div class="note"><p>Before you start working, always click <span class="ui">Fetch origin</span> → <span class="ui">Pull origin</span> in GitHub Desktop to get the latest changes from teammates and the client.</p></div>
+    </section>
+
+    <section id="edit">
+      <h2><span class="n">05</span>Editing text and photos</h2>
+
+      <h3>Option A. Online (once Tina Cloud is connected)</h3>
+      <p class="who">This is how the client works. Nothing to install.</p>
+      <ol class="steps">
+        <li>Open <code>your-site/admin</code> and sign in with your Tina Cloud account.</li>
+        <li>The site is on the right, the fields panel on the left. <strong>Click any text on the site</strong> and the matching field opens on the left.</li>
+        <li>Change the text. The page on the right updates right away, but that is only a preview.</li>
+        <li>Click <span class="ui">Save</span>. The live site updates in about a minute.</li>
+      </ol>
+
+      <h3>Option B. On your computer</h3>
+      <p class="who">Until Tina Cloud is connected, or when you need to change content and code together.</p>
+      <ol class="steps">
+        <li>Start the site with <code>npm run dev</code> (<a href="#local">section 4</a>) and open <code>http://localhost:4321/admin</code>.</li>
+        <li>Click <span class="ui">Enter Edit Mode</span>, click a piece of text, change it, click <span class="ui">Save</span>. The change is written to a file on your computer.</li>
+        <li>In GitHub Desktop, tick the changed files.</li>
+        <li>Fill in <span class="ui">Summary</span>, for example "New hero text". The Commit button stays disabled until you do.</li>
+        <li>Click <span class="ui">Commit to main</span>, then <span class="ui">Push origin</span>. The site updates in about a minute.</li>
+      </ol>
+
+      <h3>Where things are in the admin</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Section</th><th>What's inside</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>All homepage text, grouped into sections 1–11 in the same order as on the site. Also SEO: the browser tab title and the Google description</td></tr>
+          <tr><td>Contacts &amp; footer</td><td>Phone number (updates everywhere at once), menu links, header button text, footer, office addresses</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Photos</h3>
+      <ul>
+        <li>Click the photo on the site or find its field → <span class="ui">Upload</span> → pick a file → <span class="ui">Save</span>.</li>
+        <li>Use JPG, at least 1600 px wide, under 500 KB. Small photos look blurry on large screens.</li>
+        <li>Don't upload extras: everything in the media library goes into the repository. Remove an unwanted file in GitHub Desktop with <span class="ui">right-click → Discard changes</span>.</li>
+      </ul>
+      <div class="note"><p>An empty field hides its block on the site. To bring the text back, type it in again.</p></div>
+    </section>
+
+    <section id="code">
+      <h2><span class="n">06</span>Changing the design and layout</h2>
+      <p class="who">Developers only.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>src/styles/global.css</code></td><td>Colors, fonts, spacing, responsive rules, animations</td></tr>
+          <tr><td><code>src/components/HomeBody.astro</code></td><td>Layout of every homepage section</td></tr>
+          <tr><td><code>src/components/Header.astro</code></td><td>Header, menu and mobile menu</td></tr>
+          <tr><td><code>src/components/ContactForm.astro</code></td><td>Consultation form</td></tr>
+          <tr><td><code>src/components/Motion.astro</code></td><td>Scroll animation logic</td></tr>
+          <tr><td><code>tina/collections/*.ts</code></td><td>Fields shown in the admin</td></tr>
+          <tr><td><code>netlify.toml</code></td><td>How Netlify builds the site</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="steps">
+        <li>Pull the latest changes in GitHub Desktop.</li>
+        <li>Run <code>npm run dev</code> and open the project in your code editor (VS Code or similar).</li>
+        <li>Edit the file and check the result at <code>localhost:4321</code> on desktop, tablet and phone widths.</li>
+        <li>Commit with a clear summary → Push. Netlify updates the site on its own.</li>
+      </ol>
+      <div class="note"><p>Added a field in <code>tina/collections</code>? Commit <code>tina/tina-lock.json</code> with it, or the online admin won't see the new field.</p></div>
+    </section>
+
+    <section id="launch">
+      <h2><span class="n">07</span>Launching a new site from scratch</h2>
+      <p class="who">For a new client on the same base. Steps 5–7 are still needed for the current site.</p>
+      <ol class="steps">
+        <li><strong>Copy the project.</strong> Create a new private repository on GitHub with no README. Copy the project folder (without <code>node_modules</code>, <code>dist</code>, <code>.git</code>), then in GitHub Desktop: <span class="ui">File → Add local repository → create a repository</span> → <span class="ui">Publish repository</span>.</li>
+        <li><strong>Netlify.</strong> <span class="ui">app.netlify.com → Add new project → Import an existing project → GitHub</span> → pick the repository. Settings come from <code>netlify.toml</code> → <span class="ui">Deploy</span>.</li>
+        <li><strong>Check it.</strong> In 1–2 minutes the site is up at a <code>*.netlify.app</code> address. Status is in the <span class="ui">Deploys</span> tab.</li>
+        <li><strong>Form.</strong> Set it up as in <a href="#forms">section 9</a>.</li>
+        <li><strong>Tina Cloud.</strong> <a href="https://app.tina.io" target="_blank" rel="noopener">app.tina.io</a> → sign in with GitHub → <span class="ui">Create Project</span> → pick the repository → Site URL: the site address. Copy the <strong>Client ID</strong> and the <strong>Read-only token</strong>.</li>
+        <li><strong>Keys in Netlify.</strong> <span class="ui">Project configuration → Environment variables → Add a variable</span>:
+          <ul>
+            <li><code>PUBLIC_TINA_CLIENT_ID</code> = Client ID</li>
+            <li><code>TINA_TOKEN</code> = token</li>
+          </ul></li>
+        <li><strong>Online mode.</strong> In <code>netlify.toml</code>, replace <code>npm run build:local</code> with <code>npm run build</code> → Commit → Push. After the deploy the admin works at <code>your-site/admin</code>. Invite the client: Tina Cloud → <span class="ui">Collaborators → Invite</span>.</li>
+        <li><strong>Domain and password.</strong> Connect the domain and remove the password as described in <a href="#domain">section 8</a>.</li>
+      </ol>
+      <div class="note warn"><p>Do step 7 only after step 6. Without the keys the Netlify build fails.</p></div>
+    </section>
+
+    <section id="domain">
+      <h2><span class="n">08</span>Connecting a custom domain</h2>
+      <p class="who">The domain is added in Netlify. DNS records are added wherever the domain was bought (GoDaddy, Namecheap, Cloudflare and so on). No code changes.</p>
+      <ol class="steps">
+        <li><strong>Add the domain.</strong> Netlify → project → <span class="ui">Domain management → Add a domain</span> → type the domain, e.g. <code>lebedinkofman.com</code>. Accept the <code>www</code> version when offered.</li>
+        <li><strong>Pick the primary address.</strong> <span class="ui">Set as primary domain</span> on the version with or without <code>www</code>. The other one redirects to it.</li>
+        <li><strong>Point the domain at Netlify.</strong> In the registrar's DNS settings add the records Netlify shows. Usually:
+          <div class="tbl"><table>
+            <thead><tr><th>Type</th><th>Name</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td><code>@</code></td><td>The IP Netlify shows (usually <code>75.2.60.5</code>)</td></tr>
+              <tr><td>CNAME</td><td><code>www</code></td><td><code>website-test-zrk2.netlify.app</code></td></tr>
+            </tbody>
+          </table></div>
+          Delete old A records for <code>@</code> and <code>www</code>.</li>
+        <li><strong>Wait for HTTPS.</strong> Once DNS updates (10 minutes to a few hours, rarely up to a day), Netlify issues the SSL certificate on its own. Check <span class="ui">Domain management → HTTPS</span>; if nothing after an hour, click <span class="ui">Verify DNS configuration</span>.</li>
+        <li><strong>Remove the password:</strong> <span class="ui">Project configuration → Access &amp; security</span>.</li>
+        <li><strong>Update Tina Cloud:</strong> change the project's Site URL to the new domain.</li>
+      </ol>
+      <div class="note warn"><p>Leave <strong>MX</strong> and <strong>TXT</strong> records alone, or the client's email stops working. Moving the whole DNS to Netlify (nameservers) is possible, but only after copying every existing record, especially MX.</p></div>
+      <p>Moving from an old site? Before switching DNS, list the old page addresses so redirects can be set up and search rankings aren't lost.</p>
+    </section>
+
+    <section id="forms">
+      <h2><span class="n">09</span>Contact form</h2>
+      <p>The form runs on Netlify Forms. The code is ready; no extra service is needed.</p>
+      <ol class="steps">
+        <li>Netlify → <span class="ui">Forms → Enable form detection</span>.</li>
+        <li><span class="ui">Deploys → Trigger deploy → Deploy project</span>. Netlify only looks for forms during a new deploy.</li>
+        <li>A form named <code>consultation</code> should appear under <span class="ui">Forms</span>.</li>
+        <li>Send a test request from the site. A "Thank you" page should open and the request should show up in <span class="ui">Forms</span>.</li>
+        <li>Email: <span class="ui">Forms → Form notifications → Add notification → Email notification</span> → the address that should receive requests.</li>
+      </ol>
+      <p>The free plan covers about 100 submissions a month. A hidden honeypot field blocks spam. If the client uses a CRM (HubSpot, Clio), the form can send there instead; only a few lines in <code>ContactForm.astro</code> change.</p>
+    </section>
+
+    <section id="rules">
+      <h2><span class="n">10</span>Team rules</h2>
+      <ul>
+        <li><strong>Starting work? Pull first.</strong> Otherwise your changes will clash with newer ones.</li>
+        <li><strong>Done? Commit and push right away.</strong> Don't keep changes on your machine for days.</li>
+        <li><strong>One file, one person.</strong> Agree on who is working on which section's layout.</li>
+        <li><strong>Clear summaries.</strong> "New phone number in footer", not "fix" or "update".</li>
+        <li><strong>Check before you push</strong> on <code>localhost</code>, on desktop and phone.</li>
+        <li><strong>Don't commit extras</strong>: stray images, <code>.env</code> files, <code>node_modules</code> or <code>dist</code> folders.</li>
+        <li><strong>The client only edits text and photos.</strong> The admin can't break the design, so giving them access is safe.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2><span class="n">11</span>Troubleshooting</h2>
+      <dl class="faq">
+        <dt>The Commit button is disabled</dt>
+        <dd>The <span class="ui">Summary</span> field is empty. Write what you changed.</dd>
+        <dt>The site didn't update after a push</dt>
+        <dd>Netlify → <span class="ui">Deploys</span>: the top entry should be your commit with status <span class="ui">Published</span>. If it failed, open it and send the log to a developer. If there's no new entry, check <span class="ui">Build &amp; deploy → Continuous deployment</span>. After a deploy, hard-refresh the page: <code>Cmd + Shift + R</code>.</dd>
+        <dt>Push fails</dt>
+        <dd>In GitHub Desktop: <span class="ui">Settings → Accounts</span>, sign in again. Make sure you have access to the repository (<a href="#access">section 3</a>).</dd>
+        <dt>localhost:4321 won't open</dt>
+        <dd>The server stopped. Open Terminal in the project folder and run <code>npm run dev</code>.</dd>
+        <dt>"Port 9000 is busy"</dt>
+        <dd>The site is already running in another Terminal window. Close it (<code>Ctrl + C</code>) or use the one that's running.</dd>
+        <dt>A conflict in GitHub Desktop</dt>
+        <dd>Two people changed the same file. Don't click anything at random; ask a developer.</dd>
+        <dt>Admin changes aren't on the live site</dt>
+        <dd>If you edited on <code>localhost</code>, you still need to commit and push. The online admin (Tina Cloud) does this for you.</dd>
+        <dt>Does Netlify have its own CMS?</dt>
+        <dd>No. Netlify hosts the site, builds it from GitHub and collects form submissions. Editing happens in Tina CMS.</dd>
+      </dl>
+    </section>
+
+    <footer>Stack: Astro, TinaCMS, GitHub, Netlify. Repository: <code>website-test</code>. A shorter technical version lives in the repository as <code>SETUP.md</code> (Ukrainian).</footer>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.cmd button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.previousElementSibling.textContent;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected, press Cmd+C';
+      };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+</script>
