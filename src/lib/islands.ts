@@ -6,7 +6,8 @@ import type { IslandRegistry } from '@tinacms/astro/experimental';
 import HomeBody from '../components/HomeBody.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getHome, getSite } from './data';
+import PostBody from '../components/PostBody.astro';
+import { getHome, getPost, getSite } from './data';
 
 export const islands: IslandRegistry = {
   home: {
@@ -14,6 +15,12 @@ export const islands: IslandRegistry = {
     component: HomeBody,
     wrapper: { tag: 'main' },
     propsFromData: (res: any) => ({ data: res.data?.home }),
+  },
+  post: {
+    fetch: (_req, params) => getPost(params.get('slug') ?? ''),
+    component: PostBody,
+    wrapper: { tag: 'main' },
+    propsFromData: (res: any) => ({ post: res.data?.post }),
   },
   header: {
     fetch: () => getSite(),

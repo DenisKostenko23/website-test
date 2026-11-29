@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, getPosts, getSite } from '../../lib/data';
+import { islands } from '../../lib/islands';
+
+const posts = await getPosts();
+const site = (await getSite()).data?.site;
+---
+<Base title="Blog | Lebedin Kofman LLP" description="Articles from Lebedin Kofman LLP on criminal defense, investigations and your rights.">
+  <TinaIsland name="header" wrapper={islands.header.wrapper}><Header site={site} /></TinaIsland>
+  <main class="section blog">
+    <div class="container">
+      <div class="section-header">
+        <div class="lead">
+          <span class="eyebrow">Blog</span>
+          <h1 class="display-m">Insights on criminal defense</h1>
+        </div>
+        <p class="body-m secondary">Plain-language articles on arrests, investigations and what to do next.</p>
+      </div>
+      {posts.length ? (
+        <div class="blog__grid">
+          {posts.map((p) => (
+            <a class="post-card" href={`/blog/${p._sys.filename}/`}>
+              {p.image && <div class="post-card__img"><img src={p.image} alt="" loading="lazy" width="600" height="338" /></div>}
+              <time class="caption secondary" datetime={p.date}>{formatDate(p.date)}</time>
+              <h2 class="heading-m">{p.title}</h2>
+              {p.description && <p class="body-s secondary">{p.description}</p>}
+              <span class="post-card__more label-s">Read article <Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="body-m secondary">No articles yet.</p>
+      )}
+    </div>
+  </main>
+  <TinaIsland name="footer" wrapper={islands.footer.wrapper}><Footer site={site} /></TinaIsland>
+</Base>

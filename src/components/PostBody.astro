@@ -1,0 +1,30 @@
+---
+/** One blog post. Also re-rendered by the visual editor (see lib/islands.ts). */
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro/tina-field';
+import Icon from './Icon.astro';
+import { formatDate, type Post } from '../lib/data';
+
+interface Props { post?: Post | null }
+const { post } = Astro.props;
+---
+{post && (
+  <article class="section post">
+    <div class="post__inner">
+      <a class="post__back label-s secondary" href="/blog/"><Icon name="arrow-right" /> All articles</a>
+      <header class="post__header">
+        <time class="eyebrow" datetime={post.date} data-tina-field={tinaField(post, 'date')}>{formatDate(post.date)}</time>
+        <h1 class="display-m" data-tina-field={tinaField(post, 'title')}>{post.title}</h1>
+        {post.description && <p class="body-l secondary" data-tina-field={tinaField(post, 'description')}>{post.description}</p>}
+      </header>
+      {post.image && (
+        <figure class="post__cover" data-tina-field={tinaField(post, 'image')}>
+          <img src={post.image} alt="" width="1200" height="675" />
+        </figure>
+      )}
+      <div class="prose body-l" data-tina-field={tinaField(post, 'body')}>
+        <TinaMarkdown content={post.body} />
+      </div>
+    </div>
+  </article>
+)}

@@ -1,6 +1,7 @@
 import { defineConfig } from 'tinacms';
 import { HomeCollection } from './collections/home';
 import { SiteCollection } from './collections/site';
+import { PostCollection } from './collections/post';
 
 const branch = process.env.GITHUB_BRANCH || process.env.HEAD || 'main';
 
@@ -13,5 +14,5 @@ export default defineConfig({
   build: { outputFolder: 'admin', publicFolder: 'public' },
   media: { tina: { mediaRoot: 'uploads', publicFolder: 'public' } },
 
-  schema: { collections: [HomeCollection, SiteCollection] },
+  schema: { collections: [HomeCollection, PostCollection, SiteCollection] },
 });

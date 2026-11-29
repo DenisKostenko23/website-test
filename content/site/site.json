@@ -22,6 +22,10 @@
       "url": "/#faq"
     },
     {
+      "label": "Blog",
+      "url": "/blog/"
+    },
+    {
       "label": "Contact",
       "url": "/#contact"
     }
