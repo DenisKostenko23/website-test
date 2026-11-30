@@ -222,6 +222,81 @@
       }
     ]
   },
+  "pricing": {
+    "eyebrow": "Fees",
+    "heading": "Clear fees, agreed before work begins",
+    "intro": "Every case is different. These are typical starting fees so you know what to expect. The exact fee is confirmed in writing after the consultation.",
+    "plans": [
+      {
+        "name": "Consultation",
+        "description": "Talk to an attorney about your situation. No obligation to retain the firm.",
+        "price": "Free",
+        "period": "Up to 30 minutes",
+        "buttonLabel": "Book a consultation",
+        "buttonUrl": "",
+        "featured": false,
+        "badge": "",
+        "features": [
+          "Call or video meeting",
+          "Review of charges and deadlines",
+          "Honest view of your options",
+          "Answer in plain language"
+        ]
+      },
+      {
+        "name": "Misdemeanor defense",
+        "description": "For DWI, petty larceny, assault 3rd and other misdemeanor charges in New York courts.",
+        "price": "From $3,500",
+        "period": "Flat fee",
+        "buttonLabel": "Get started",
+        "buttonUrl": "",
+        "featured": true,
+        "badge": "Most requested",
+        "features": [
+          "Arraignment and all court dates",
+          "Review of police evidence",
+          "Negotiation with the prosecutor",
+          "Motions to suppress or dismiss",
+          "Direct line to your attorney"
+        ]
+      },
+      {
+        "name": "Felony defense",
+        "description": "For serious state charges where prison time and a permanent record are on the line.",
+        "price": "From $10,000",
+        "period": "Flat fee or staged",
+        "buttonLabel": "Get started",
+        "buttonUrl": "",
+        "featured": false,
+        "badge": "",
+        "features": [
+          "Everything in Misdemeanor",
+          "Grand jury representation",
+          "Independent investigation",
+          "Expert witnesses if needed",
+          "Trial preparation"
+        ]
+      },
+      {
+        "name": "Federal & investigations",
+        "description": "For target letters, grand jury subpoenas and federal indictments.",
+        "price": "Custom",
+        "period": "Quoted after review",
+        "buttonLabel": "Contact the firm",
+        "buttonUrl": "",
+        "featured": false,
+        "badge": "",
+        "features": [
+          "Response to target letters",
+          "Talks with federal agents and AUSAs",
+          "Proffer and cooperation advice",
+          "Sentencing advocacy",
+          "Former federal prosecutor on the team"
+        ]
+      }
+    ],
+    "disclaimer": "Fees shown are typical starting points, not a quote. Court costs, expert fees and appeals are billed separately. Prior results do not guarantee a similar outcome."
+  },
   "contact": {
     "eyebrow": "Your Next Step",
     "heading": "Talk to a New York defense attorney.",

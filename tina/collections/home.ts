@@ -125,7 +125,23 @@ export const HomeCollection: Collection = {
       list('items', 'Steps', 'Step', [str('title', 'Title'), area('text', 'Text')]),
     ]),
 
-    section('contact', '9. Contact form', [
+    section('pricing', '9. Pricing (fees)', [
+      ...header([area('intro', 'Text on the right')]),
+      list('plans', 'Fee cards', 'Card', [
+        str('name', 'Name', 'For example: Misdemeanor defense'),
+        area('description', 'Short description'),
+        str('price', 'Price', 'For example: $2,500 or Free or Custom'),
+        str('period', 'Text under the price', 'For example: flat fee'),
+        str('buttonLabel', 'Button text'),
+        str('buttonUrl', 'Button link', 'Leave empty to open the contact form'),
+        { type: 'boolean', name: 'featured', label: 'Highlight this card (dark button and top label)' },
+        str('badge', 'Top label on the highlighted card', 'For example: Most requested'),
+        { type: 'string', name: 'features', label: "What's included", list: true },
+      ], 'name'),
+      area('disclaimer', 'Note under the cards'),
+    ]),
+
+    section('contact', '10. Contact form', [
       ...header([area('intro', 'Text')]),
       str('phoneNote', 'Note under the phone number'),
       str('submitLabel', 'Form button text'),
@@ -134,17 +150,17 @@ export const HomeCollection: Collection = {
       area('successText', 'Message after sending: text'),
     ]),
 
-    section('faq', '10. Common questions', [
+    section('faq', '11. Common questions', [
       ...header(),
       list('items', 'Questions', 'Question', [str('question', 'Question'), area('answer', 'Answer')], 'question'),
     ]),
 
-    section('blog', '11. Latest blog posts', [
+    section('blog', '12. Latest blog posts', [
       ...header([area('intro', 'Text on the right')]),
       str('buttonLabel', 'Button text', 'Leads to the blog page. The 3 newest posts appear here automatically.'),
     ]),
 
-    section('cta', '12. Final call to action', [
+    section('cta', '13. Final call to action', [
       str('eyebrow', 'Small label above the heading'),
       str('titleMuted', 'Heading (grey part)'),
       str('title', 'Heading (white part)'),

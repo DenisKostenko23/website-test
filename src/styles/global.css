@@ -295,12 +295,12 @@
 
     /* Scroll reveals */
     .motion :is(.section-header, .grid-lines > * > *, .practice__row, .russ, .cols-3 > *, .cols-4 > *, .row-between,
-                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card) {
+                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card, .plan) {
       transition: opacity .8s var(--ease-out) var(--reveal-delay, 0s), transform .8s var(--ease-out) var(--reveal-delay, 0s),
                   background .2s, border-color .2s, padding .2s;
     }
     .motion :is(.section-header, .grid-lines > * > *, .practice__row, .russ, .cols-3 > *, .cols-4 > *, .row-between,
-                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card):not(.in) {
+                .contact__left, .form, .faq .lead, .faq details, .cta__inner > *, .trust > *, .footer__top, .post-card, .plan):not(.in) {
       opacity: 0; transform: translateY(24px);
     }
 
@@ -381,3 +381,29 @@
   @media (prefers-reduced-motion: no-preference) {
     .form.is-sent .form-success { animation: rise .6s var(--ease-out, ease) both; }
   }
+
+/* Pricing (fee cards). Rows are shared through subgrid so prices and buttons line up. */
+.pricing { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; row-gap: 56px; padding-top: 32px; }
+.plan { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0;
+        border: 1px solid var(--border-default); background: var(--surface-page); }
+.plan.is-featured { border-color: var(--border-strong); }
+.plan > :not(.plan__badge, .plan__glyph, .btn) { padding-inline: 28px; }
+.plan__badge { position: absolute; left: -1px; right: -1px; bottom: 100%; padding: 8px; text-align: center;
+               background: var(--surface-inverse); color: var(--text-inverse); }
+.plan__glyph { width: 56px; height: 56px; margin: 32px 28px 28px;
+               fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.plan__glyph .fill { fill: var(--text-primary); }
+.plan h3 { margin-bottom: 8px; }
+.plan__price { display: flex; flex-direction: column; gap: 4px; padding-top: 28px; padding-bottom: 24px; }
+.plan > .btn { margin-inline: 28px; padding-inline: 16px; white-space: normal; text-align: center; }
+.plan > .btn.btn--block { width: auto; }
+.plan__features { margin-top: 28px; padding-block: 24px 32px; border-top: 1px solid var(--border-default); display: flex; flex-direction: column; gap: 16px; }
+.plan__features ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.plan__features li { display: flex; gap: 10px; align-items: flex-start; }
+.plan__features li svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; }
+@media (max-width: 1100px) { .pricing { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .pricing { grid-template-columns: 1fr; row-gap: 48px; }
+  .plan > :not(.plan__badge, .plan__glyph, .btn) { padding-inline: 24px; }
+  .plan__glyph, .plan > .btn { margin-inline: 24px; }
+}

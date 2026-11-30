@@ -14,12 +14,19 @@ interface Props { data?: Home | null }
 const { data } = Astro.props;
 if (!data) return;
 
-const { hero, situations: sit, results: res, practice: pr, team, reviews: rev, steps, contact: ct, faq, blog, cta } = data;
+const { hero, situations: sit, results: res, practice: pr, team, reviews: rev, steps, pricing, contact: ct, faq, blog, cta } = data;
 // The phone number lives in "Contacts & footer" so it is edited in one place.
 const site = (await getSite()).data?.site;
 const phone = site?.phone ?? '';
 const latestPosts = (await getPosts()).slice(0, 3);
 const f = (obj: any, field?: string) => (obj ? tinaField(obj, field) : undefined);
+// Small geometric marks for the fee cards, one per card in order.
+const glyphs = [
+  '<rect x="1" y="1" width="54" height="54"/><path class="fill" d="M55 1 1 55h54z"/><path d="M28 28h27M28 28v27"/>',
+  '<rect x="1" y="1" width="54" height="54"/><path class="fill" d="M1 1h27v27H1zM28 28h27v27H28z"/><path d="M28 1 55 28"/>',
+  '<rect x="1" y="1" width="54" height="54"/><path class="fill" d="M37 1h18v54H37z"/><path d="M1 19h36M1 37h36M19 1v18"/>',
+  '<rect x="1" y="1" width="54" height="54"/><rect x="10" y="10" width="36" height="36"/><path class="fill" d="M19 19h18v18H19z"/>',
+];
 ---
 
 {hero && (
@@ -182,6 +189,39 @@ const f = (obj: any, field?: string) => (obj ? tinaField(obj, field) : undefined
           <div class="line-item" data-tina-field={f(s)}><span class="step-num">{pad(i)}</span><h3 class="heading-m">{s.title}</h3><p class="body-s secondary">{s.text}</p></div>
         ))}
       </div>
+    </div>
+  </section>
+)}
+
+{pricing && (
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="lead"><span class="eyebrow" data-tina-field={f(pricing, 'eyebrow')}>{pricing.eyebrow}</span><h2 class="display-m" data-tina-field={f(pricing, 'heading')}>{pricing.heading}</h2></div>
+        {pricing.intro && <p class="body-m secondary" data-tina-field={f(pricing, 'intro')}>{pricing.intro}</p>}
+      </div>
+      <div class="pricing">
+        {items(pricing.plans).map((p, i) => (
+          <article class:list={['plan', { 'is-featured': p.featured }]} data-tina-field={f(p)}>
+            {p.featured && p.badge && <span class="plan__badge label-s" data-tina-field={f(p, 'badge')}>{p.badge}</span>}
+            <svg class="plan__glyph" viewBox="0 0 56 56" aria-hidden="true" set:html={glyphs[i % glyphs.length]} />
+            <h3 class="heading-l" data-tina-field={f(p, 'name')}>{p.name}</h3>
+            <p class="body-s secondary plan__desc" data-tina-field={f(p, 'description')}>{p.description}</p>
+            <div class="plan__price">
+              <span class="display-s" data-tina-field={f(p, 'price')}>{p.price}</span>
+              {p.period && <span class="body-s secondary" data-tina-field={f(p, 'period')}>{p.period}</span>}
+            </div>
+            <a class:list={['btn btn--block', p.featured ? 'btn--dark' : 'btn--outline-dark']} href={p.buttonUrl || '#contact'} data-tina-field={f(p, 'buttonLabel')}>{p.buttonLabel || 'Get started'}</a>
+            <div class="plan__features" data-tina-field={f(p, 'features')}>
+              <span class="caption muted">What's included</span>
+              <ul>
+                {(p.features ?? []).filter(Boolean).map((x) => <li class="body-s"><Icon name="check" />{x}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      {pricing.disclaimer && <p class="body-s muted" data-tina-field={f(pricing, 'disclaimer')}>{pricing.disclaimer}</p>}
     </div>
   </section>
 )}
